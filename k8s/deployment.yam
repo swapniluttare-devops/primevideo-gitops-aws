@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: primevideo-app
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: primevideo
+  template:
+    metadata:
+      labels:
+        app: primevideo
+    spec:
+      containers:
+      - name: primevideo
+        image: 542665670113.dkr.ecr.ap-south-1.amazonaws.com/primevideo-clone:v1
+        ports:
+        - containerPort: 3000
+        env:
+        - name: APP_ENV
+          value: "PROD-GITOPS"
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: primevideo-svc
+  namespace: default
+spec:
+  selector:
+    app: primevideo
+  ports:
+  - port: 80
+    targetPort: 3000
+

@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: primevideo-ingress
+  namespace: default
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: swap1771.xyz
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: primevideo-svc
+            port:
+              number: 80
+
